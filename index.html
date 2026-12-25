@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172235">
+<meta name="description" content="POSE MASTER 旅游街拍姿势助手">
+<link rel="manifest" href="manifest.webmanifest">
+<title>POSE MASTER｜旅游街拍姿势助手</title>
+<style>
+:root{--bg:#f4f6fa;--ink:#172235;--muted:#687386;--accent:#e66c45;--card:#fff;--line:#e6eaf0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#172235,#344b69);color:white;padding:28px 20px 24px;border-radius:0 0 28px 28px}
+.kicker{font-size:11px;letter-spacing:2px;opacity:.75}h1{font-size:27px;margin:8px 0 5px}header p{margin:0;color:#dbe3ef;font-size:14px}
+main{max-width:680px;margin:auto;padding:18px 16px 42px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}
+.stat,.panel,.pose{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px}
+.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:17px;margin:23px 2px 11px}.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.cat{border:1px solid var(--line);border-radius:13px;background:white;padding:12px;text-align:left;font-size:14px;color:var(--ink)}
+.cat.active{background:var(--ink);color:white;border-color:var(--ink)}
+.pose{margin-top:12px;padding:18px}.tag{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:1px}
+.pose h3{font-size:23px;margin:7px 0 12px}.pose p{font-size:14px;line-height:1.65;margin:8px 0;color:#39465a}
+.tip{background:#f1f4f8;border-radius:12px;padding:12px;margin-top:13px;font-size:13px;line-height:1.6}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+button.primary,button.secondary{border:0;border-radius:13px;padding:14px;font-size:14px;font-weight:650}
+.primary{background:var(--accent);color:white}.secondary{background:#e9edf3;color:var(--ink)}
+.full{width:100%;margin-top:9px}.check{display:flex;align-items:center;gap:9px;font-size:13px;margin-top:15px;color:var(--muted)}
+.progress{height:8px;background:#e8edf3;border-radius:10px;overflow:hidden;margin-top:9px}.bar{height:100%;background:#2d9b72;width:0%;transition:width .2s}
+.small{font-size:12px;color:var(--muted);line-height:1.6}.install{background:#fff6ef;border:1px solid #f4d7c8;border-radius:15px;padding:14px;margin-top:18px;font-size:13px;line-height:1.65}
+footer{text-align:center;color:#8993a2;font-size:11px;margin:25px 0}
+</style>
+</head>
+<body>
+<header><div class="kicker">TRAVEL · STREET · PORTRAIT</div><h1>📸 POSE MASTER</h1><p>旅游街拍姿势助手 · 抽一个动作，拍出自然感</p></header>
+<main>
+<section class="stats">
+ <div class="stat"><strong id="total">40</strong><span>姿势灵感</span></div>
+ <div class="stat"><strong id="done">0</strong><span>已拍摄</span></div>
+ <div class="stat"><strong id="percent">0%</strong><span>完成进度</span></div>
+</section>
+<h2>选择拍摄场景</h2><section class="categories" id="categories"></section>
+<h2>本次抽到的姿势</h2>
+<section class="pose">
+ <div class="tag" id="categoryLabel">CITY STREET</div>
+ <h3 id="poseTitle">转身回眸</h3>
+ <p id="poseAction"></p>
+ <div class="tip"><b>📷 镜头提示</b><br><span id="poseTip"></span></div>
+ <label class="check"><input type="checkbox" id="completed"> 我已经拍过这个姿势</label>
+</section>
+<div class="actions">
+ <button class="secondary" id="prev">上一个</button>
+ <button class="secondary" id="next">下一个</button>
+</div>
+<button class="primary full" id="random">🔀 一键随机抽姿势</button>
+<h2>拍摄进度</h2><div class="small" id="progressText">完成 0 / 40 个姿势</div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="install"><b>📱 添加到 iPhone 主屏幕</b><br>用 Safari 打开部署后的网址 → 点击「分享」→「添加到主屏幕」→「添加」。以后就能从桌面图标打开。<br><span class="small">提示：需先把本文件夹部署到支持 HTTPS 的静态网站托管服务；直接打开本地 HTML 不会启用完整 PWA 离线功能。</span></div>
+<footer>POSE MASTER · 个人拍照灵感工具</footer>
+</main>
+<script>
+const data={
+"城市街道":[
+["转身回眸","自然向前走两三步，再轻轻回头看镜头。肩膀放松，不要刻意扭腰。","摄影师站在人物后侧，手机稍微拉远，保留街道纵深。"],
+["迎面走来","慢慢朝镜头走，步幅自然，手臂轻轻摆动。","开启连拍或 Live Photo，镜头保持在胸口到腰部高度。"],
+["路牌合影","站在路牌旁边，身体侧转一点，一只手轻扶背包或指向路牌。","人物不要挡住文字，给路牌留出完整空间。"],
+["靠墙街拍","肩背轻靠墙面，一条腿微弯，视线看向街道。","人与墙保持一点距离，避免身体贴平背景。"],
+["整理外套","边走边整理衣领、袖口或背包肩带。","连续拍几张，动作比僵硬摆拍更自然。"]],
+"建筑地标":[
+["地标侧身照","身体侧对镜头，脸转向摄影师，双手自然放松。","人物放在画面左或右三分之一处，完整保留建筑。"],
+["抬头看建筑","站在建筑前，微微抬头看向建筑顶部。","摄影师稍微蹲低，建筑线条尽量保持垂直。"],
+["台阶坐姿","坐在台阶边缘，一条腿自然弯曲，另一条腿向前放松。","镜头略低于人物眼睛，注意不要切掉脚部。"],
+["从门廊经过","自然走过门廊或拱门，视线看向前方。","利用门框做前景，人物不要正好挡住中心细节。"],
+["回头看地标","背对景点站立，头部转回镜头。","人物和地标都要清楚，手机向后退几步。"]],
+"咖啡店":[
+["窗边看风景","坐在窗边，手拿咖啡，视线看向窗外。","利用窗边自然光，避免头顶强烈灯光。"],
+["拿杯轻笑","一手拿杯子放在胸口以下，轻轻微笑。","杯子不要挡住下巴，镜头对焦眼睛。"],
+["门边倚靠","轻靠咖啡店门边，身体微侧，双脚自然交错。","背景保留店面招牌或门窗细节。"],
+["低头看菜单","自然低头看菜单或手机，另一只手轻扶桌边。","从斜前方拍摄，画面更像生活抓拍。"],
+["桌边半身照","坐在桌边，手臂轻放桌面，身体稍微前倾。","桌面留少量道具即可，避免杂物太多。"]],
+"海边与日落":[
+["背影看海","背对镜头面向海面，双手自然垂放。","人物放在画面下方，给天空和海面留空间。"],
+["迎风拨头发","侧身站立，轻轻整理被风吹动的头发。","连拍捕捉发丝和衣摆的动态。"],
+["沿海边走","沿着海岸线慢慢走，不必看镜头。","摄影师从侧面拍，利用海岸线引导视线。"],
+["日落剪影","面向夕阳摆出清楚的侧身轮廓。","对着天空较亮处测光，让人物形成剪影。"],
+["回头微笑","向海边走几步，再回头自然微笑。","太阳可作为侧逆光，注意脸部不要过暗。"]],
+"旅行日常":[
+["背包出发","一手轻扶背包肩带，身体自然站立。","拍到膝盖以下，交代穿搭和环境。"],
+["地图导航","拿着地图或手机看路线，身体略侧。","抓拍低头查看的瞬间，不用直视镜头。"],
+["过马路抓拍","在安全的人行道上自然行走，目光看前方。","摄影师站在安全位置，使用连拍。"],
+["买花或小物","手拿刚买的花、明信片或纪念品。","道具靠近身体但不要遮脸。"],
+["坐车窗边","坐在交通工具靠窗位置，看向窗外。","手机轻靠稳定位置，避免反光和隐私信息入镜。"]],
+"夜景街拍":[
+["橱窗倒影","站在橱窗旁，利用玻璃倒影构图。","避开强烈反光，轻点人物脸部对焦。"],
+["路灯下回眸","站在路灯附近，身体侧转回头。","让光源在侧前方，避免正顶光。"],
+["夜街行走","沿明亮街道自然走动，手臂放松。","夜间尽量稳住手机，使用夜景模式。"],
+["霓虹侧脸","侧脸看向霓虹灯或街边招牌。","降低曝光一点，保留霓虹色彩细节。"],
+["坐在街边","坐在安全、干净的长椅或台阶上。","选择有环境光的位置，避免暗处强行拍摄。"]],
+"朋友合照":[
+["并肩走路","几个人并肩慢慢向前走，自然聊天。","摄影师连拍，不必所有人同时看镜头。"],
+["前后错位","前后站成自然层次，肩膀稍微错开。","摄影师稍微拉远，确保每个人都入镜。"],
+["一起看风景","大家背对镜头面向景点。","让风景成为主体，人物形成画面前景。"],
+["同步回头","先向前走，再一起回头看镜头。","提前数拍，连拍捕捉自然表情。"],
+["坐姿合照","坐在长椅或台阶上，身体微微朝向彼此。","注意头部不要被背景线条穿过。"]],
+"创意构图":[
+["前景框景","利用树叶、门框或窗户做前景，人物站在中间。","前景稍微虚化，人物眼睛保持清晰。"],
+["手持相机","拿起相机或手机，模拟正在拍风景。","摄影师从侧面抓拍，动作自然。"],
+["帽檐遮阳","一只手轻扶帽檐，视线看向远方。","避免手掌完全遮住脸部。"],
+["花束半遮脸","用花束轻轻遮住脸部一侧。","对焦露出的眼睛，背景保持简洁。"],
+["镜面自拍","站在干净镜面前，手机自然举起。","检查镜面边缘和背景，避免杂乱。"]]
+};
+let category="城市街道", index=0;
+const keys=Object.keys(data), completed=new Set();
+const $=id=>document.getElementById(id);
+function all(){return keys.flatMap(k=>data[k].map((p,i)=>({k,i,p})))}
+function renderCats(){ $("categories").innerHTML=keys.map(k=>`<button class="cat ${k===category?'active':''}" data-cat="${k}">${k}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;index=0;render()})}
+function render(){renderCats();const p=data[category][index];$("categoryLabel").textContent=category.toUpperCase();$("poseTitle").textContent=p[0];$("poseAction").textContent=p[1];$("poseTip").textContent=p[2];$("completed").checked=completed.has(category+"-"+index);update()}
+function update(){const n=completed.size,t=all().length;$("done").textContent=n;$("percent").textContent=Math.round(n/t*100)+"%";$("progressText").textContent=`完成 ${n} / ${t} 个姿势`;$("bar").style.width=(n/t*100)+"%"}
+$("completed").onchange=e=>{const id=category+"-"+index;e.target.checked?completed.add(id):completed.delete(id);update()};
+$("prev").onclick=()=>{index=(index-1+data[category].length)%data[category].length;render()};
+$("next").onclick=()=>{index=(index+1)%data[category].length;render()};
+$("random").onclick=()=>{const a=all().filter(x=>!completed.has(x.k+"-"+x.i));const pool=a.length?a:all();const x=pool[Math.floor(Math.random()*pool.length)];category=x.k;index=x.i;render()};
+$("total").textContent=all().length;render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
