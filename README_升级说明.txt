@@ -1,20 +1,19 @@
-POSE MASTER 2.0 升级包
+POSE MASTER 2.1｜本地图片版
 
-内容：
-- index.html：新版应用（300 个姿势、每个姿势 3 个参考图片位）
-- manifest.webmanifest：iPhone 主屏幕应用配置
-- sw.js：基础离线缓存
-- icon.svg：应用图标
+本次修复：
+- 移除 loremflickr 等外部图片请求。
+- 16 张写实风格 AI 生成参考图已直接嵌入 index.html。
+- 每个姿势仍显示 3 张参考图；本地图库在 300 个姿势之间循环搭配。
+- 图片不依赖外部图片服务器，网页部署完成后可随页面一起加载；页面及图标由 Service Worker 缓存。
+- 保留 300 个姿势、场景分类、搜索、难度筛选、随机抽取、收藏和拍摄进度。
 
-姿势分布：
-城市街道 45；建筑地标 40；咖啡店 35；海边与日落 35；旅行日常 40；夜景街拍 35；朋友合照 30；创意构图 40。合计 300。
+重要说明：当前版本内置的是 16 张 AI 生成的写实风格示意图，并非 900 张独立的真实摄影作品。由于图库数量有限，同一组图片会在不同姿势中重复搭配。若要 900 张各不相同的真实旅拍照片，需要另外取得并整理有授权的照片素材。
 
 更新 GitHub Pages：
 1. 解压本 ZIP。
-2. 打开原 GitHub 仓库 pose-masterr 的 Code 页面。
-3. 选择 Add file -> Upload files。
-4. 上传并覆盖 index.html、manifest.webmanifest、sw.js、icon.svg。
-5. 点击 Commit changes。
-6. 等待 GitHub Pages 自动部署完成，再打开原网站网址。
+2. 在仓库 pose-masterr 中进入 Code -> Add file -> Upload files。
+3. 上传并覆盖 index.html、sw.js、manifest.webmanifest、icon.svg。
+4. Commit changes。
+5. 等待 Pages 部署完成后，Safari 关闭旧标签页并重新打开网站；若仍显示旧版，可清除该网站数据或等待缓存更新。
 
-提示：每个姿势的 3 张参考图通过外部图片服务按场景关键词加载，需要联网；外部图片可能因服务端匹配结果而有风格差异。收藏与拍摄进度保存在当前浏览器本地。若旧版页面仍显示，请在 Safari 刷新页面，必要时关闭旧标签页后重新打开。
+收藏和拍摄进度仍保存在当前浏览器的 localStorage 中。
